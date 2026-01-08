@@ -2,7 +2,7 @@
 
 let sceltaTutor = 0;
 
-for (; sceltaTutor !== 4; ) {
+while (true) {
   //il tutor sceglie l'eserizio da vedere
   sceltaTutor = parseInt(
     prompt(`Ciao Tutor! quale esercizio vuoi vedere:
@@ -28,7 +28,7 @@ for (; sceltaTutor !== 4; ) {
     }
     if (sceltaTutor === 3) {
       alert("CIAO! ci vediamo👋");
-      throw new Error("Richiesta interruzione programma");
+      break;
     }
     //informazione al tutor sull'esercizio che ha scelto di vedere
     alert(selExMsg);
@@ -152,7 +152,7 @@ for (; sceltaTutor !== 4; ) {
 /**
  * This function receive a string and tells you wheter it is "palindrome"
  *
- * @param {string} word the input text.
+ * @param {string} word the input text
  * @returns {boolean} the boolean result
  */
 function isPalindrome(word) {
@@ -161,10 +161,27 @@ function isPalindrome(word) {
   return word === reverseWord;
 }
 
+/**
+ *  This function receive a min and a max number (max > min) and generates a random number between min and max
+ *
+ * @param {number} min the min value
+ * @param {number} max the max value
+ * @returns {number} the generated random number
+ */
 function generateRandomNumber(min, max) {
-  return 0;
+  if (max > min) {
+    return Math.floor(Math.random() * (max - min + 1) + min);
+  } else {
+    throw new Error("Parametri non validi per la generazione del numero!");
+  }
 }
 
+/**
+ *  This function receive a number and tells you wheter it is Even
+ *
+ * @param {number} min the input number
+ * @returns {boolean} the boolean result
+ */
 function isEven(num) {
-  return true;
+  return num % 2 === 0;
 }
