@@ -41,7 +41,7 @@ for (; sceltaTutor !== 4; ) {
 
     // richiesta input parola da verificare
     const userWord = prompt(
-      `-Verificare se una parola è palindroma-\n\nInserire la parola da verificare:`
+      `Verificare se una parola è palindroma\n\nInserire la parola da verificare:`
     ).trim();
     console.log(`userWord: ${userWord}`);
 
@@ -55,13 +55,13 @@ for (; sceltaTutor !== 4; ) {
     }
 
     // invocazione funzione di valutazione
-    const result = isPalindrome(userWord);
+    const result1 = isPalindrome(userWord);
 
     // pubblicazione risultato in console
-    console.log(`isPalindrome: ${result}`);
+    console.log(`isPalindrome: ${result1}`);
 
     // costruzione messaggio di output
-    let outputMsg1Modifier = result ? " " : " NON ";
+    let outputMsg1Modifier = result1 ? " " : " NON ";
 
     outputMsg1 += `Questa parola${outputMsg1Modifier}è PALINDROMA.`;
 
@@ -71,6 +71,79 @@ for (; sceltaTutor !== 4; ) {
   if (sceltaTutor === 2) {
     // # PARI E DISPARI
     console.log(`%cESERCIZIO PARI E DISPARI`, "color: yellowgreen");
+
+    // richiesta input pari o dispari ( default: "pari")
+    const userChoice = prompt(
+      `Gioco PARI o DISPARI.\n\nScegli "pari" o "dispari": `,
+      "pari"
+    )
+      .trim()
+      .toLowerCase();
+
+    // stampa su console scelta effettuata
+    console.log(`userChoice: ${userChoice}`);
+
+    // verifica validità scelta effettuata
+    if (!(userChoice === "pari" || userChoice === "dispari")) {
+      const msgEr1 = `Scelta inserita (${userChoice}) NON valida. Ritenta.`;
+      alert(msgEr1);
+      continue;
+    }
+
+    let outputMsg2 = `Scelta utente: ${userChoice}\n\n`;
+
+    // richiesta input numero da 1 a 5 (default 1)
+    const userNumber = parseInt(prompt(`Scegli numero tra 1 e 5: `, "1"));
+
+    // stampa su console scelta effettuata
+    console.log(`userNumber: ${userNumber}`);
+
+    // verifica validità scelta effettuata
+    if (!userNumber || userNumber < 1 || userNumber > 5) {
+      const msgEr2 = `Scelta inserita (${userNumber}) NON valida. Ritenta.`;
+      alert(msgEr2);
+      continue;
+    }
+
+    outputMsg2 += `Numero utente: ${userNumber}\n`;
+
+    // generazione numero PC
+    const pcNumber = generateRandomNumber(1, 5);
+
+    // stampa su console numero PC
+    console.log(`pcNumber: ${pcNumber}`);
+
+    outputMsg2 += `Numero PC: ${pcNumber}\n`;
+
+    // somma numeri
+    const totalNumber = userNumber + pcNumber;
+
+    // stampa su console somma numeri
+    console.log(`totalNumber: ${totalNumber}`);
+
+    outputMsg2 += `Somma Numeri: ${totalNumber}\n`;
+
+    // valutazione pari o dispari
+    const totalIsEven = isEven(totalNumber);
+
+    // normalizzazione risultato
+    const result2 = totalIsEven ? "pari" : "dispari";
+
+    // stampa su console risultato
+    console.log(`result: ${result2}`);
+
+    outputMsg2 += `Risultato: ${result2}\n\n`;
+
+    // si decreta il vincitore
+    const winner = userChoice === result2 ? "UTENTE" : "PC";
+
+    // stampa su console il vincitore
+    console.log(`winner: ${winner}`);
+
+    outputMsg2 += `Il Vincitore è: ${winner}`;
+
+    // visualizzazione messaggio di output
+    alert(outputMsg2);
   }
 }
 
@@ -86,4 +159,12 @@ function isPalindrome(word) {
   word = word.trim();
   const reverseWord = word.split("").reverse().join("");
   return word === reverseWord;
+}
+
+function generateRandomNumber(min, max) {
+  return 0;
+}
+
+function isEven(num) {
+  return true;
 }
