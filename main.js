@@ -57,6 +57,9 @@ for (; sceltaTutor !== 4; ) {
     // invocazione funzione di valutazione
     const result = isPalindrome(userWord);
 
+    // pubblicazione risultato in console
+    console.log(`isPalindrome: ${result}`);
+
     // costruzione messaggio di output
     let outputMsg1Modifier = result ? " " : " NON ";
 
@@ -80,5 +83,7 @@ for (; sceltaTutor !== 4; ) {
  * @returns {boolean} the boolean result
  */
 function isPalindrome(word) {
-  return true;
+  word = word.trim();
+  const reverseWord = word.split("").reverse().join("");
+  return word === reverseWord;
 }
