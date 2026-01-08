@@ -1,0 +1,46 @@
+// # GESTIONE ESERCIZI
+
+let sceltaTutor = 0;
+
+for (; sceltaTutor !== 4; ) {
+  //il tutor sceglie l'eserizio da vedere
+  sceltaTutor = parseInt(
+    prompt(`Ciao Tutor! quale esercizio vuoi vedere:
+    
+    1) Palindroma
+    2) Pari e Dispari
+
+    3) Esci
+    
+    Inserisci il numero corrispondente alla scelta.`)
+  );
+  console.log(`sceltaTutor: ${sceltaTutor}`);
+
+  //validazione input del tutor
+  if (!sceltaTutor || sceltaTutor < 1 || sceltaTutor > 3) {
+    const errMsg = `La scelta: "${sceltaTutor}" non è valida!\n\nRitenta. Grazie`;
+    //istruzioni al tutor per ripetere scelta non andata a buon fine
+    alert(errMsg);
+  } else {
+    let selExMsg = `Esercizio selezionato: 1) Palindroma`;
+    if (sceltaTutor === 2) {
+      selExMsg = selExMsg.replace(`1) Palindroma`, `2) Pari e Dispari`);
+    }
+    if (sceltaTutor === 3) {
+      alert("CIAO! ci vediamo👋");
+      throw new Error("Richiesta interruzione programma");
+    }
+    //informazione al tutor sull'esercizio che ha scelto di vedere
+    alert(selExMsg);
+  }
+
+  //qui sceltaTutor può solo avere i valori: 1,2
+  if (sceltaTutor === 1) {
+    // # PALINDROMA
+    console.log(`%cESERCIZIO PALINDROMA`, "color: yellow");
+  }
+  if (sceltaTutor === 2) {
+    // # PARI E DISPARI
+    console.log(`%cESERCIZIO PARI E DISPARI`, "color: yellowgreen");
+  }
+}
