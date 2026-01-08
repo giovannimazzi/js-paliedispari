@@ -38,9 +38,47 @@ for (; sceltaTutor !== 4; ) {
   if (sceltaTutor === 1) {
     // # PALINDROMA
     console.log(`%cESERCIZIO PALINDROMA`, "color: yellow");
+
+    // richiesta input parola da verificare
+    const userWord = prompt(
+      `-Verificare se una parola è palindroma-\n\nInserire la parola da verificare:`
+    ).trim();
+    console.log(`userWord: ${userWord}`);
+
+    let outputMsg1 = `Parola inserita: ${userWord}\n\n`;
+
+    // controllo sulla validità dell'input inserito
+    if (!userWord) {
+      outputMsg1 += `Parola inserita NON valida. Ritenta.`;
+      alert(outputMsg1);
+      continue;
+    }
+
+    // invocazione funzione di valutazione
+    const result = isPalindrome(userWord);
+
+    // costruzione messaggio di output
+    let outputMsg1Modifier = result ? " " : " NON ";
+
+    outputMsg1 += `Questa parola${outputMsg1Modifier}è PALINDROMA.`;
+
+    // visualizzazione messaggio di output
+    alert(outputMsg1);
   }
   if (sceltaTutor === 2) {
     // # PARI E DISPARI
     console.log(`%cESERCIZIO PARI E DISPARI`, "color: yellowgreen");
   }
+}
+
+//definizione funzioni utilizzate
+
+/**
+ * This function receive a string and tells you wheter it is "palindrome"
+ *
+ * @param {string} word the input text.
+ * @returns {boolean} the boolean result
+ */
+function isPalindrome(word) {
+  return true;
 }
